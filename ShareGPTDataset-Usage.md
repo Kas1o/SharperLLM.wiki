@@ -1,7 +1,8 @@
 ```
 using SharperLLM.Util.Dataset;
 
-PromptBuilder pb = new()
+// 创建示例对话
+PromptBuilder exampleChatHistoryPromptBuilder = new()
 {
     System = "dsadasdasd",
     Messages = [
@@ -11,10 +12,12 @@ PromptBuilder pb = new()
     ]
 };
 
-var term = ShareGPTDatasetTerm.CreateFromPromptBuilder(pb);
+// 将对话记录转换为数据集 并作为列表序列化为JSON。
+var term = ShareGPTDatasetTerm.CreateFromPromptBuilder(exampleChatHistoryPromptBuilder);
 var json = DatasetUtil.SaveShareGPTDataset([term]);
 
-var term2 = DatasetUtil.LoadShareGPTDataset(json);
+// 将JSON读取回数据集 并且将内容加载回PromptBuilder
+var dataset = DatasetUtil.LoadShareGPTDataset(json);
 PromptBuilder pb2 = new();
-term2[0].WriteToPromptBuilder(pb2);
+dataset[0].WriteToPromptBuilder(pb2);
 ```
